@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help center – Checkout EXT</title>
+<meta name="description" content="Guides for setting up Checkout EXT: install, plans, upsells, discounts, messages, banners and troubleshooting.">
+<meta property="og:title" content="Help center – Checkout EXT">
+<meta property="og:description" content="Guides for setting up Checkout EXT: install, plans, upsells, discounts, messages, banners and troubleshooting.">
+<meta property="og:image" content="https://checkoutext.netlify.app/assets/img/og-image.png">
+<meta name="theme-color" content="#5B3DF5">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="../" aria-label="Checkout EXT home"><img src="../assets/img/favicon.svg" alt="" width="36" height="36">Checkout <span class="pill">EXT</span></a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="../#features">Features</a>
+      <a href="../#pricing">Pricing</a>
+      <a href="../docs/" style="color:var(--violet)">Help center</a>
+      <a href="../support/">Support</a>
+      <a class="btn btn-primary btn-sm" data-install data-soon data-fallback="../#pricing" href="../#pricing"><span data-label>Get the app</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-hero"><div class="container">
+<div class="crumbs"><a href="../">Checkout EXT</a> / Help center</div>
+<h1>Help center</h1><p>Everything you need to set up Checkout EXT, from installing the app to your first offer at checkout.</p></div></div>
+<div class="container doc-wrap">
+<aside class="toc" aria-label="Help topics"><h4>Get started</h4><a href="#overview">Overview</a><a href="#install">Install the app</a><a href="#plans">Choose a plan</a><a href="#blocks">Add blocks to checkout</a><h4>Features</h4><a href="#upsells">Upsells</a><a href="#targeting">Targeting and conditions</a><a href="#discounts">Discounts</a><a href="#tiers">Spend more, save more</a><a href="#messages">Messages</a><a href="#banners">Banners</a><h4>Account</h4><a href="#billing">Plans and billing</a><a href="#troubleshooting">Troubleshooting</a><a href="#uninstall">Uninstall and data</a></aside>
+<article class="doc">
+
+<div class="help-cards">
+  <a class="card" href="#install"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1 1-2 4-2 6 2 0 5-1 6-2"/><path d="M9 15l-3-3c1.5-4.5 6-9 13-9 0 7-4.5 11.5-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg></div><b>Get started</b><small>Install, choose a plan and add your first block.</small></a>
+  <a class="card" href="#upsells"><div class="ico mint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></div><b>Create an upsell</b><small>Products, layouts and when offers show.</small></a>
+  <a class="card" href="../support/"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.7z"/><path d="M9 10h6M9 13h4"/></svg></div><b>Contact support</b><small>Email, phone or WhatsApp.</small></a>
+</div>
+
+<section id="overview">
+<h2>Overview</h2>
+<p>Checkout EXT adds four kinds of blocks to your Shopify checkout and Thank-you page:</p>
+<table>
+<tr><th>Block</th><th>What it shows</th><th>Where you set it up</th></tr>
+<tr><td><b>EXT Upsell</b></td><td>Recommended products in a grid, slider or horizontal scroll</td><td>Upsells</td></tr>
+<tr><td><b>EXT Discount offers</b></td><td>Discount codes with an Apply button, spend-more tiers and next-order codes</td><td>Discounts</td></tr>
+<tr><td><b>EXT Message</b></td><td>Notices such as delivery times or return promises</td><td>Messages</td></tr>
+<tr><td><b>EXT Banner</b></td><td>Images with an optional heading, text and link</td><td>Banners</td></tr>
+</table>
+<div class="callout info"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><p><b>Shopify Plus and checkout:</b> Shopify shows app blocks on the checkout steps (information, shipping and payment) only for stores on Shopify Plus. Blocks on the Thank-you page work on other Shopify plans as well.</p></div>
+</section>
+
+<section id="install">
+<h2>Install the app</h2>
+<ol>
+<li>Open Checkout EXT on the Shopify App Store and click <b>Install</b>.</li>
+<li>Review the permissions and click <b>Install</b> again. Checkout EXT asks only for what it needs: reading products, collections and tags so you can pick them; creating discounts you set up; and saving banner images to your Shopify Files.</li>
+<li>The app opens inside your Shopify admin under <b>Apps → Checkout EXT</b>.</li>
+</ol>
+</section>
+
+<section id="plans">
+<h2>Choose a plan</h2>
+<p>When you first open the app, you'll see <b>Plans</b>. Pick the plan that fits and approve it on Shopify's page. Every plan starts with a free trial, and Shopify handles all billing.</p>
+<table>
+<tr><th>Plan</th><th>Includes</th></tr>
+<tr><td><b>Starter</b></td><td>Upsells from selected products, up to 2 per offer, on checkout</td></tr>
+<tr><td><b>Growth</b></td><td>Starter, plus collections and tags, up to 8 products per offer, Thank-you page upsells and display conditions</td></tr>
+<tr><td><b>Pro</b></td><td>Growth, plus discounts, spend-more tiers, extra savings on upsell items and next-order codes</td></tr>
+<tr><td><b>Premium</b></td><td>Pro, plus custom messages and image banners</td></tr>
+</table>
+<p>Prices are on the <a href="../#pricing">pricing section</a>. Locked features show a 🔒 or an <b>Upgrade</b> label in the app.</p>
+</section>
+
+<section id="blocks">
+<h2>Add blocks to checkout</h2>
+<p>Blocks only appear once you place them in Shopify's checkout editor. You do this once; after that, every change you make in Checkout EXT shows up automatically.</p>
+<ol>
+<li>In Shopify admin, go to <span class="path"><span>Settings</span> → <span>Checkout</span> → <span>Customize</span></span>.</li>
+<li>Use the page menu at the top of the editor to choose <b>Checkout</b> or <b>Thank you</b>.</li>
+<li>Click <b>Add app block</b> in the section where you want it, for example under the order summary, and choose an <b>EXT</b> block.</li>
+<li>Click <b>Save</b>.</li>
+</ol>
+<div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3"/></svg><p>To show one specific upsell in a block, open the upsell in the app, copy its <b>Offer ID</b>, and paste it into the block's <b>Offer ID</b> setting in the checkout editor. Leave the setting empty to show every active upsell that matches the cart.</p></div>
+<img class="figure" src="../assets/shots/06-setup.webp" alt="Three setup steps: create an offer, place the block, go live" loading="lazy">
+</section>
+
+<hr>
+
+<section id="upsells">
+<h2>Upsells</h2>
+<p>Go to <b>Upsells → Create upsell</b>.</p>
+<h3>Basics</h3>
+<ul>
+<li><b>Name</b>: only you see this.</li>
+<li><b>Heading</b> and <b>subheading</b>: shown above the products, for example "Pairs well with your order".</li>
+<li><b>Button text</b>: "Add" by default.</li>
+<li><b>Status</b>: <b>Active</b> shows the offer to customers; <b>Draft</b> hides it.</li>
+</ul>
+<h3>Where and how it shows</h3>
+<ul>
+<li><b>Page</b>: Checkout, Thank-you page or both.<span class="plan-chip">Thank-you: Growth+</span></li>
+<li><b>Layout</b>: <b>Grid</b> (side by side), <b>Slider</b> (one product at a time with arrows) or <b>Horizontal scroll</b> (a row customers swipe).</li>
+<li><b>Products to show</b>: how many products appear in the offer.</li>
+</ul>
+<h3>Products to recommend</h3>
+<p>Choose <b>Selected products</b>, a <b>Collection</b> or <b>Product tags</b>, then search by name (or SKU for products) and click <b>Add</b>. You can also click <b>Browse</b> to use Shopify's product and collection picker.</p>
+<ul>
+<li>Prices and stock are read live from your store in the customer's currency.</li>
+<li>Out-of-stock products are skipped automatically, and the first in-stock variant is used.</li>
+<li>Turn on <b>Don't recommend products that are already in the cart</b> to avoid repeats.</li>
+</ul>
+<div class="callout info"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><p>On the <b>checkout</b>, the button adds the product straight to the order. On the <b>Thank-you page</b> the order is already placed, so the button reads <b>Buy now</b> and opens a new checkout with the product ready.</p></div>
+<img class="figure" src="../assets/shots/01-layouts.webp" alt="Upsell offers shown as a grid, a slider and a horizontal scroll" loading="lazy">
+</section>
+
+<section id="targeting">
+<h2>Targeting and conditions <span class="plan-chip">Growth+</span></h2>
+<p>Under <b>When to show</b>, choose when an upsell appears:</p>
+<ul>
+<li><b>Anything (always show)</b></li>
+<li><b>Any of these products</b> is in the cart</li>
+<li><b>A product from these collections</b> is in the cart</li>
+<li><b>A product with these tags</b> is in the cart</li>
+</ul>
+<p>Add a <b>Minimum cart subtotal</b> to show the offer only above an amount, for example a premium gift for orders over 2,000.</p>
+<img class="figure" src="../assets/shots/02-targeting.webp" alt="Upsell editor with collection search and cart tag conditions" loading="lazy">
+</section>
+
+<section id="discounts">
+<h2>Discounts <span class="plan-chip">Pro+</span></h2>
+<p>Discounts you create in Checkout EXT are real Shopify discounts. They appear in <span class="path"><span>Shopify admin</span> → <span>Discounts</span></span>, follow Shopify's combination rules and show in your reports.</p>
+<h3>Create a discount</h3>
+<ol>
+<li>Go to <b>Discounts → Create discount</b>.</li>
+<li>Choose a type: <b>Amount off order</b>, <b>Amount off products</b>, <b>Free shipping</b> or <b>Buy X get Y</b>.</li>
+<li>Choose <b>Discount code</b> (customers enter or apply it) or <b>Automatic</b> (applies by itself).</li>
+<li>Set the value, any minimum purchase, usage limits, dates and which other discounts it can combine with.</li>
+<li>Under <b>Show to customers</b>, choose where the <b>EXT Discount offers</b> block shows it: checkout (with an <b>Apply</b> button), the Thank-you page (as a next-order code), both, or nowhere.</li>
+</ol>
+<h3>Promote a code you already have</h3>
+<p>Click <b>Promote an existing code</b>, enter the code from Shopify admin, and choose where to show it. Checkout EXT doesn't change the discount itself.</p>
+<h3>Extra savings on upsell items</h3>
+<p>In an upsell, set <b>Extra % off the upsell item</b>. When a customer adds that item from the offer at checkout, the discount applies automatically.</p>
+<div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3"/></svg><p>If a code has a minimum purchase, customers see how much more they need to spend before they can use it.</p></div>
+<img class="figure" src="../assets/shots/03-discounts.webp" alt="Discount editor and discount offers with Apply buttons at checkout" loading="lazy">
+</section>
+
+<section id="tiers">
+<h2>Spend more, save more <span class="plan-chip">Pro+</span></h2>
+<p>On the <b>Discounts</b> page, turn on <b>Tiered discount</b> and add up to 5 tiers, for example 5% off over 1,000 and 10% off over 2,000. The best tier the cart reaches applies automatically, and the <b>EXT Discount offers</b> block shows customers how much more to spend for the next tier.</p>
+</section>
+
+<section id="messages">
+<h2>Messages <span class="plan-chip">Premium</span></h2>
+<ol>
+<li>Go to <b>Messages → Create message</b>.</li>
+<li>Add an optional heading and the text.</li>
+<li>Choose a style: <b>Info</b>, <b>Success</b>, <b>Warning</b>, <b>Important</b> or <b>Plain text</b>.</li>
+<li>Choose where it shows, optional start and end dates, and an optional minimum cart subtotal.</li>
+</ol>
+<p>Place the <b>EXT Message</b> block in the checkout editor where you want messages to appear.</p>
+</section>
+
+<section id="banners">
+<h2>Banners <span class="plan-chip">Premium</span></h2>
+<ol>
+<li>Go to <b>Banners → Create banner</b>.</li>
+<li>Click <b>Upload image</b>. PNG, JPG, GIF or WebP up to 5 MB; wide images around 1200 × 400 px work best. Images are saved to your Shopify Files.</li>
+<li>Add <b>alt text</b> describing the image for screen readers.</li>
+<li>Optionally add a heading, text and a link. Links can be a full address starting with <code>https://</code> or a page on your store such as <code>/collections/sale</code>.</li>
+<li>Choose where it shows and optional start and end dates.</li>
+</ol>
+<img class="figure" src="../assets/shots/05-messages-banners.webp" alt="Message editor with checkout notices and an image banner" loading="lazy">
+</section>
+
+<hr>
+
+<section id="billing">
+<h2>Plans and billing</h2>
+<ul>
+<li>Billing is handled by Shopify and appears on your Shopify invoice, every 30 days, in USD.</li>
+<li>To change plans, open <b>Plans</b> in the app and click <b>Switch</b> or <b>Manage plan</b>.</li>
+<li>When you move to a smaller plan, features that aren't included stop showing at checkout right away. Your settings are kept, so they come back if you upgrade again.</li>
+<li>To cancel, uninstall the app. This ends your plan; Shopify handles any final charge on your next invoice.</li>
+</ul>
+</section>
+
+<section id="troubleshooting">
+<h2>Troubleshooting</h2>
+<h3>Blocks don't appear at checkout</h3>
+<ul>
+<li>Check the block is added and saved in <span class="path"><span>Settings</span> → <span>Checkout</span> → <span>Customize</span></span>, on the right page (Checkout or Thank you).</li>
+<li>Checkout-step blocks need Shopify Plus. On other plans, use the Thank-you page.</li>
+<li>Make sure the offer, message or banner is <b>Active</b> and, if it has dates, that today is within them.</li>
+</ul>
+<h3>An upsell doesn't show</h3>
+<ul>
+<li>The cart may not match its conditions, or its minimum subtotal isn't reached.</li>
+<li>All of its products may be out of stock or already in the cart.</li>
+<li>If the block has an <b>Offer ID</b> set, it only shows that one upsell.</li>
+</ul>
+<h3>A discount code won't apply</h3>
+<ul>
+<li>Check the code's minimum purchase, dates and usage limits in <span class="path"><span>Shopify admin</span> → <span>Discounts</span></span>.</li>
+<li>Another discount in the cart may not be allowed to combine with it.</li>
+</ul>
+<h3>A feature is locked</h3>
+<p>It belongs to a higher plan. Open <b>Plans</b> to compare and upgrade.</p>
+<p>Still stuck? <a href="../support/">Contact support</a>. Include your store's <code>.myshopify.com</code> address and a screenshot.</p>
+</section>
+
+<section id="uninstall">
+<h2>Uninstall and data</h2>
+<ol>
+<li>Go to <span class="path"><span>Settings</span> → <span>Apps and sales channels</span></span>, find Checkout EXT and click <b>Uninstall</b>.</li>
+<li>Remove the EXT blocks from the checkout editor if you no longer need them.</li>
+</ol>
+<p>Discounts the app created stay in Shopify admin until you delete them. Your Checkout EXT settings are deleted 48 hours after you uninstall, when Shopify sends the data removal request. See the <a href="../privacy/">privacy policy</a>.</p>
+</section>
+
+</article>
+</div>
+</main>
+<footer style="margin-top:56px">
+  <div class="container">
+    <div class="foot">
+      <div>
+        <a class="logo" href="../"><img src="../assets/img/favicon.svg" alt="" width="36" height="36">Checkout <span class="pill">EXT</span></a>
+        <p>Upsells, discounts, messages and banners for Shopify checkout and the Thank-you page.</p>
+      </div>
+      <div><h4>Product</h4><a href="../#features">Features</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a><a href="../docs/">Help center</a></div>
+      <div><h4>Support</h4><a href="../support/">Contact support</a><a data-email data-show href="#"></a><a data-phone data-show href="#"></a><a data-whatsapp href="#">WhatsApp</a></div>
+      <div><h4>Legal</h4><a href="../privacy/">Privacy policy</a><a href="../terms/">Terms of service</a></div>
+    </div>
+    <p class="copy">© <span data-year>2026</span> Checkout EXT. All rights reserved. Shopify is a trademark of Shopify Inc. Checkout EXT is an independent app and is not affiliated with or endorsed by Shopify.</p>
+  </div>
+</footer>
+<script src="../assets/js/site-config.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
