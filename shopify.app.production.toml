@@ -1,10 +1,10 @@
 # PRODUCTION app config (Checkout EXT, Karan Baro organization).
 # Deploy with: npm run deploy -- --config production
-# Replace checkout-ext.onrender.com below with your real Render URL if it differs.
+# Hosted on Render: https://checkout-ext-8g2w.onrender.com
 
 client_id = "ef89f77b5c2e8be41a89a1e86ab98ba5"
 name = "Checkout EXT"
-application_url = "https://checkout-ext.onrender.com"
+application_url = "https://checkout-ext-8g2w.onrender.com"
 embedded = true
 
 [build]
@@ -44,4 +44,4 @@ optional_scopes = [ ]
 use_legacy_install_flow = false
 
 [auth]
-redirect_urls = [ "https://checkout-ext.onrender.com/api/auth" ]
+redirect_urls = [ "https://checkout-ext-8g2w.onrender.com/api/auth" ]
