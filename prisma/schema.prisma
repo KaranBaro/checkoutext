@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// SQLite works for local development. For production switch the provider to
+// "postgresql", set url = env("DATABASE_URL"), then run
+// `npx prisma migrate dev` once to create a Postgres migration.
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+// One row per installed shop. Caches the plan so the app doesn't call the
+// Partner API on every page load.
+model Shop {
+  shop             String    @id
+  shopGid          String?
+  planHandle       String    @default("none")
+  trialEndsAt      DateTime?
+  planCheckedAt    DateTime?
+  isPlus           Boolean   @default(false)
+  isDevStore       Boolean   @default(false)
+  smartDiscountGid String?
+  smartDiscount    String    @default("{}") // JSON: { tiers: [{ minSubtotal, percent }], tiersEnabled }
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
+
+model Upsell {
+  id             String   @id @default(cuid())
+  shop           String
+  name           String
+  heading        String   @default("You may also like")
+  subheading     String   @default("")
+  buttonLabel    String   @default("Add")
+  status         String   @default("draft") // active | draft
+  placement      String   @default("checkout") // checkout | thankyou | both
+  layout         String   @default("grid") // grid | slider | scroll
+  sourceType     String   @default("products") // products | collections | tags
+  sourceItems    String   @default("[]") // JSON [{ id, title, image }] or [{ tag }]
+  maxProducts    Int      @default(2)
+  triggerType    String   @default("always") // always | products | collections | tags
+  triggerItems   String   @default("[]")
+  minSubtotal    Float?
+  hideIfInCart   Boolean  @default(true)
+  discountPercent Float?  // Pro: % off the upsell item when added from this offer
+  thankYouCode   String?  // Pro: code added to the Thank-you "Buy now" link
+  position       Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([shop])
+}
+
+// Shopify discounts created or promoted through the app.
+model Offer {
+  id           String   @id @default(cuid())
+  shop         String
+  title        String
+  kind         String   // order | products | shipping | bxgy | imported
+  method       String   @default("code") // code | automatic
+  discountGid  String?
+  code         String?
+  config       String   @default("{}") // JSON copy of the form, used to edit it again
+  showOn       String   @default("checkout") // none | checkout | thankyou | both
+  promoText    String   @default("")
+  minSubtotal  Float?   // drives the "spend X more" hint
+  status       String   @default("active")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([shop])
+}
+
+model Message {
+  id          String    @id @default(cuid())
+  shop        String
+  name        String
+  heading     String    @default("")
+  body        String
+  tone        String    @default("info") // info | success | warning | critical | plain
+  placement   String    @default("checkout")
+  status      String    @default("active")
+  minSubtotal Float?
+  startsAt    DateTime?
+  endsAt      DateTime?
+  position    Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([shop])
+}
+
+model Banner {
+  id        String    @id @default(cuid())
+  shop      String
+  name      String
+  imageUrl  String
+  altText   String    @default("")
+  heading   String    @default("")
+  body      String    @default("")
+  linkUrl   String    @default("")
+  linkLabel String    @default("")
+  placement String    @default("checkout")
+  status    String    @default("active")
+  startsAt  DateTime?
+  endsAt    DateTime?
+  position  Int       @default(0)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([shop])
+}

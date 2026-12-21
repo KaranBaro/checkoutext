@@ -1,0 +1,17 @@
+api_version = "2026-07"
+
+[[extensions]]
+name = "Checkout EXT smart discounts"
+handle = "checkout-ext-discount"
+type = "function"
+description = "Extra % off upsell items added from Checkout EXT offers, and spend-more-save-more tiers."
+
+  [[extensions.targeting]]
+  target = "cart.lines.discounts.generate.run"
+  input_query = "src/cart_lines_discounts_generate_run.graphql"
+  export = "cart-lines-discounts-generate-run"
+
+  # Opening this discount in Shopify admin brings merchants to the app.
+  [extensions.ui.paths]
+  create = "/app/discounts"
+  details = "/app/discounts"

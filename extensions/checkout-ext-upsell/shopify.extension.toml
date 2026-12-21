@@ -1,0 +1,32 @@
+api_version = "2026-07"
+
+[[extensions]]
+name = "EXT Upsell"
+description = "Product upsells in grid, slider or horizontal scroll layouts."
+handle = "checkout-ext-upsell"
+type = "ui_extension"
+
+# Same code on checkout (Shopify Plus) and the Thank-you page (all plans).
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.checkout.block.render"
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.thank-you.block.render"
+
+[extensions.capabilities]
+# Reads live prices, stock, tags and collections from the Storefront API.
+api_access = true
+
+# Settings published by the Checkout EXT admin (plan-filtered).
+[[extensions.metafields]]
+namespace = "$app"
+key = "config"
+
+[extensions.settings]
+  [[extensions.settings.fields]]
+  key = "offer_id"
+  type = "single_line_text_field"
+  name = "Offer ID (optional)"
+  description = "Show only this upsell here. Copy the ID from the upsell in the Checkout EXT app. Leave empty to show every matching upsell."
