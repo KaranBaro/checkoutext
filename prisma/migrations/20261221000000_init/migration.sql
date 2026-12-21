@@ -1,11 +1,11 @@
 -- CreateTable
 CREATE TABLE "Session" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "shop" TEXT NOT NULL,
     "state" TEXT NOT NULL,
     "isOnline" BOOLEAN NOT NULL DEFAULT false,
     "scope" TEXT,
-    "expires" DATETIME,
+    "expires" TIMESTAMP(3),
     "accessToken" TEXT NOT NULL,
     "userId" BIGINT,
     "firstName" TEXT,
@@ -16,27 +16,31 @@ CREATE TABLE "Session" (
     "collaborator" BOOLEAN DEFAULT false,
     "emailVerified" BOOLEAN DEFAULT false,
     "refreshToken" TEXT,
-    "refreshTokenExpires" DATETIME
+    "refreshTokenExpires" TIMESTAMP(3),
+
+    CONSTRAINT "Session_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
 CREATE TABLE "Shop" (
-    "shop" TEXT NOT NULL PRIMARY KEY,
+    "shop" TEXT NOT NULL,
     "shopGid" TEXT,
     "planHandle" TEXT NOT NULL DEFAULT 'none',
-    "trialEndsAt" DATETIME,
-    "planCheckedAt" DATETIME,
+    "trialEndsAt" TIMESTAMP(3),
+    "planCheckedAt" TIMESTAMP(3),
     "isPlus" BOOLEAN NOT NULL DEFAULT false,
     "isDevStore" BOOLEAN NOT NULL DEFAULT false,
     "smartDiscountGid" TEXT,
     "smartDiscount" TEXT NOT NULL DEFAULT '{}',
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" DATETIME NOT NULL
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Shop_pkey" PRIMARY KEY ("shop")
 );
 
 -- CreateTable
 CREATE TABLE "Upsell" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "shop" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "heading" TEXT NOT NULL DEFAULT 'You may also like',
@@ -50,18 +54,20 @@ CREATE TABLE "Upsell" (
     "maxProducts" INTEGER NOT NULL DEFAULT 2,
     "triggerType" TEXT NOT NULL DEFAULT 'always',
     "triggerItems" TEXT NOT NULL DEFAULT '[]',
-    "minSubtotal" REAL,
+    "minSubtotal" DOUBLE PRECISION,
     "hideIfInCart" BOOLEAN NOT NULL DEFAULT true,
-    "discountPercent" REAL,
+    "discountPercent" DOUBLE PRECISION,
     "thankYouCode" TEXT,
     "position" INTEGER NOT NULL DEFAULT 0,
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" DATETIME NOT NULL
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Upsell_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
 CREATE TABLE "Offer" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "shop" TEXT NOT NULL,
     "title" TEXT NOT NULL,
     "kind" TEXT NOT NULL,
@@ -71,15 +77,17 @@ CREATE TABLE "Offer" (
     "config" TEXT NOT NULL DEFAULT '{}',
     "showOn" TEXT NOT NULL DEFAULT 'checkout',
     "promoText" TEXT NOT NULL DEFAULT '',
-    "minSubtotal" REAL,
+    "minSubtotal" DOUBLE PRECISION,
     "status" TEXT NOT NULL DEFAULT 'active',
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" DATETIME NOT NULL
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Offer_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
 CREATE TABLE "Message" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "shop" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "heading" TEXT NOT NULL DEFAULT '',
@@ -87,17 +95,19 @@ CREATE TABLE "Message" (
     "tone" TEXT NOT NULL DEFAULT 'info',
     "placement" TEXT NOT NULL DEFAULT 'checkout',
     "status" TEXT NOT NULL DEFAULT 'active',
-    "minSubtotal" REAL,
-    "startsAt" DATETIME,
-    "endsAt" DATETIME,
+    "minSubtotal" DOUBLE PRECISION,
+    "startsAt" TIMESTAMP(3),
+    "endsAt" TIMESTAMP(3),
     "position" INTEGER NOT NULL DEFAULT 0,
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" DATETIME NOT NULL
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Message_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
 CREATE TABLE "Banner" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "shop" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "imageUrl" TEXT NOT NULL,
@@ -108,11 +118,13 @@ CREATE TABLE "Banner" (
     "linkLabel" TEXT NOT NULL DEFAULT '',
     "placement" TEXT NOT NULL DEFAULT 'checkout',
     "status" TEXT NOT NULL DEFAULT 'active',
-    "startsAt" DATETIME,
-    "endsAt" DATETIME,
+    "startsAt" TIMESTAMP(3),
+    "endsAt" TIMESTAMP(3),
     "position" INTEGER NOT NULL DEFAULT 0,
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" DATETIME NOT NULL
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Banner_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateIndex

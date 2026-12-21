@@ -75,14 +75,11 @@ Billing uses **Shopify App Pricing**, which Shopify now expects for new public a
 
 As Shopify recommends, the app reads the plan from the Partner API `activeSubscription` query, not from `billing.check()`. It caches the plan for an hour and re-checks it on the `app_subscriptions/update` webhook. If the Partner API fails, the last known plan is kept so paying merchants are never locked out.
 
-### Production database
+### Database and hosting
 
-`prisma/schema.prisma` uses SQLite for local development. For production:
+The app uses PostgreSQL. Set `DATABASE_URL` in `.env` for local development; a free Render or Neon database works.
 
-- Switch the provider to `postgresql` and set `url = env("DATABASE_URL")`.
-- Delete `prisma/migrations`.
-- Run `npx prisma migrate dev --name init` against a Postgres database.
-- Deploy with `npm run setup && npm run start`, or use the Dockerfile.
+For production, `render.yaml` creates the server and database on Render. See **LAUNCH.md** for every step to the App Store, and **LISTING.md** for the listing copy.
 
 ## Scripts
 

@@ -2,12 +2,11 @@ generator client {
   provider = "prisma-client-js"
 }
 
-// SQLite works for local development. For production switch the provider to
-// "postgresql", set url = env("DATABASE_URL"), then run
-// `npx prisma migrate dev` once to create a Postgres migration.
+// PostgreSQL everywhere (local dev and production). Set DATABASE_URL in .env
+// locally and in your host's environment in production.
 datasource db {
-  provider = "sqlite"
-  url      = "file:dev.sqlite"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 model Session {
