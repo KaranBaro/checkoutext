@@ -1,46 +1,20 @@
-# PRODUCTION app config. Deploy with: npm run deploy -- --config production
-# Replace checkout-ext.onrender.com with your real Render URL.
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-client_id = "PASTE_PRODUCTION_CLIENT_ID"
+client_id = "ef89f77b5c2e8be41a89a1e86ab98ba5"
 name = "Checkout EXT"
-handle = "checkout-ext"
-application_url = "https://checkout-ext.onrender.com"
+application_url = "https://example.com"
 embedded = true
 
 [build]
-automatically_update_urls_on_dev = false
+automatically_update_urls_on_dev = true
 include_config_on_deploy = true
 
 [webhooks]
-api_version = "2026-07"
-
-  [[webhooks.subscriptions]]
-  topics = [ "app/uninstalled" ]
-  uri = "/webhooks/app/uninstalled"
-
-  [[webhooks.subscriptions]]
-  topics = [ "app/scopes_update" ]
-  uri = "/webhooks/app/scopes_update"
-
-  # Only a signal: the app re-checks the plan with the Partner API and
-  # re-publishes the checkout config so a downgrade removes paid features.
-  [[webhooks.subscriptions]]
-  topics = [ "app_subscriptions/update" ]
-  uri = "/webhooks/app/subscriptions_update"
-
-  # Mandatory privacy webhooks for App Store apps.
-  [[webhooks.subscriptions]]
-  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
-  uri = "/webhooks/compliance"
+api_version = "2027-01"
 
 [access_scopes]
-# read_products  – search products, collections and tags in the admin
-# write_discounts – create Shopify discounts and the app's smart discount
-# write_files    – upload banner images to Shopify Files
-# unauthenticated_* – extensions read live price/stock/tags via the Storefront API
-scopes = "read_products,read_discounts,write_discounts,read_files,write_files,unauthenticated_read_product_listings,unauthenticated_read_product_tags"
-optional_scopes = [ ]
-use_legacy_install_flow = false
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_discounts,read_files,read_products,unauthenticated_read_product_listings,unauthenticated_read_product_tags,write_discounts,write_files"
 
 [auth]
-redirect_urls = [ "https://checkout-ext.onrender.com/api/auth" ]
+redirect_urls = [ "https://example.com/api/auth" ]
