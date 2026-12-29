@@ -94,7 +94,7 @@ export default function Plans() {
           <s-paragraph color="subdued">Changed your plan just now?</s-paragraph>
           <s-button
             variant="tertiary"
-            onClick={() => fetcher.submit({}, { method: "post" })}
+            onClick={() => fetcher.submit({ intent: "refresh" }, { method: "post", encType: "application/json" })}
             {...(fetcher.state !== "idle" ? { loading: true } : {})}
           >
             Refresh plan
