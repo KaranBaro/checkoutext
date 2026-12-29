@@ -72,7 +72,8 @@ export async function searchCatalog(admin, type, q) {
 
   const text = searchTerm(q);
   const data = await gql(admin, SEARCH_PRODUCTS, {
-    query: text ? `${text} OR sku:*${String(q).trim()}*` : null,
+    // Only active products: shoppers can't buy draft or archived ones.
+    query: text ? `(${text} OR sku:*${String(q).trim()}*) AND status:active` : "status:active",
     first: 20,
   });
   return data.products.nodes.map((p) => {

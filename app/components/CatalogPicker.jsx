@@ -105,9 +105,9 @@ export default function CatalogPicker({ type, items, onChange, limit = 50, headi
       {loading && <s-spinner accessibilityLabel="Searching" size="base" />}
 
       {results.length > 0 && (
-        <s-box border="base" borderRadius="base" maxBlockSize="260px" overflow="auto">
+        <s-box border="base" borderRadius="base">
           <s-stack gap="none">
-            {results.map((r) => {
+            {results.slice(0, 8).map((r) => {
               const added = selectedIds.has(r.id);
               return (
                 <s-box key={r.id} padding="small-200" borderWidth="none none base none" borderColor="base">
