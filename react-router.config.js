@@ -1,3 +1,4 @@
+/* global process */
 /**
  * React Router rejects form submissions (actions) whose Origin header doesn't
  * match the request URL, as CSRF protection. On Render the app runs behind a
