@@ -104,7 +104,11 @@ export async function getShopPlan(admin, shopDomain, { force = false } = {}) {
     row?.planCheckedAt &&
     Date.now() - row.planCheckedAt.getTime() < PLAN_CACHE_MINUTES * 60_000;
 
-  if (row && fresh && !force) return describe(row);
+  // A DEV_PLAN override takes effect immediately, not after the cache expires.
+  const devPlan = process.env.DEV_PLAN && PLANS[process.env.DEV_PLAN] ? process.env.DEV_PLAN : null;
+  const devPlanChanged = devPlan && row && row.planHandle !== devPlan;
+
+  if (row && fresh && !force && !devPlanChanged) return describe(row);
 
   const data = await gql(admin, SHOP_INFO);
   const shopGid = data.shop.id;
@@ -114,8 +118,8 @@ export async function getShopPlan(admin, shopDomain, { force = false } = {}) {
   let planHandle = row?.planHandle || "none";
   let trialEndsAt = row?.trialEndsAt || null;
 
-  if (process.env.DEV_PLAN && PLANS[process.env.DEV_PLAN]) {
-    planHandle = process.env.DEV_PLAN;
+  if (devPlan) {
+    planHandle = devPlan;
   } else {
     try {
       const subscription = await fetchActiveSubscription(shopGid);
