@@ -84,6 +84,7 @@ export function shapeConfig(plan, { shopRow, upsells, offers, messages, banners 
     banners: (plan.content ? banners : []).map((b) => ({
       id: b.id,
       imageUrl: b.imageUrl,
+      aspectRatio: b.imageRatio ? String(b.imageRatio) : "3",
       altText: b.altText,
       heading: b.heading,
       body: b.body,
