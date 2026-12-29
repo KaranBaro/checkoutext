@@ -1,0 +1,1 @@
+ALTER TABLE "Banner" ADD COLUMN "imageRatio" DOUBLE PRECISION;

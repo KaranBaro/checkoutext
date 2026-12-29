@@ -19,7 +19,14 @@ function BannerBlock() {
         const href = absoluteUrl(b.linkUrl);
         return (
           <s-stack key={b.id} gap="small">
-            <s-image src={b.imageUrl} alt={b.altText || b.heading || ""} borderRadius="base" inlineSize="fill" />
+            <s-image
+              src={b.imageUrl}
+              alt={b.altText || b.heading || ""}
+              aspectRatio={b.aspectRatio || "3"}
+              objectFit="contain"
+              borderRadius="base"
+              inlineSize="fill"
+            />
             {(b.heading || b.body) && (
               <s-stack gap="small-300">
                 {b.heading && <s-text type="strong">{b.heading}</s-text>}

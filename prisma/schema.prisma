@@ -116,6 +116,7 @@ model Banner {
   name      String
   imageUrl  String
   altText   String    @default("")
+  imageRatio Float?   // width ÷ height, so checkout shows the banner at its real shape
   heading   String    @default("")
   body      String    @default("")
   linkUrl   String    @default("")

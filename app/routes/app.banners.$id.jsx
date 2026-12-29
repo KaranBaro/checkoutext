@@ -7,7 +7,7 @@ import { DateField, Select, TextArea, TextField, UrlField } from "../components/
 import { ResultBanner, UpgradeBanner, usePlan } from "../components/ui";
 import { cheapestPlanWhere } from "../lib/plans";
 
-const EMPTY = { name: "", imageUrl: "", altText: "", heading: "", body: "", linkUrl: "", linkLabel: "", placement: "checkout", status: "active", startsAt: "", endsAt: "" };
+const EMPTY = { name: "", imageUrl: "", imageRatio: null, altText: "", heading: "", body: "", linkUrl: "", linkLabel: "", placement: "checkout", status: "active", startsAt: "", endsAt: "" };
 const day = (d) => (d ? new Date(d).toISOString().slice(0, 10) : "");
 
 export const loader = async ({ request, params }) => {
@@ -30,6 +30,13 @@ function safeUrl(value, { allowRelative = false } = {}) {
   }
 }
 
+// Keeps the width ÷ height ratio measured in the browser within sane limits.
+function cleanRatio(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return Math.round(Math.min(8, Math.max(0.5, n)) * 1000) / 1000;
+}
+
 export const action = async ({ request, params }) => {
   try {
     const ctx = await adminContext(request);
@@ -44,6 +51,7 @@ export const action = async ({ request, params }) => {
       name: String(b.name || "").trim().slice(0, 120) || "Banner",
       imageUrl,
       altText: String(b.altText || "").trim().slice(0, 200),
+      imageRatio: cleanRatio(b.imageRatio),
       heading: String(b.heading || "").trim().slice(0, 120),
       body: String(b.body || "").trim().slice(0, 400),
       linkUrl,
@@ -82,6 +90,23 @@ export default function BannerEditor() {
   useEffect(() => {
     if (isNew && savedId) navigate(`/app/banners/${savedId}`, { replace: true });
   }, [isNew, savedId, navigate]);
+
+  // Measure the image so checkout can show it at its real shape (not a square box).
+  useEffect(() => {
+    const src = form.imageUrl;
+    if (!src || !/^https:\/\//.test(src)) return undefined;
+    let cancelled = false;
+    const img = new Image();
+    img.onload = () => {
+      if (!cancelled && img.naturalWidth && img.naturalHeight) {
+        setForm((f) => (f.imageUrl === src ? { ...f, imageRatio: img.naturalWidth / img.naturalHeight } : f));
+      }
+    };
+    img.src = src;
+    return () => {
+      cancelled = true;
+    };
+  }, [form.imageUrl]);
 
   if (!plan.content) {
     return (
