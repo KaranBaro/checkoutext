@@ -1,14 +1,16 @@
-# Run `npm run config:link` to connect this file to your app in the Partner / Dev Dashboard.
-# That fills in client_id and the URLs below.
+# Checkout EXT – the live app (Karan Baro organization), same setup as Dupli Products.
+# Server: Render, https://checkout-ext-8g2w.onrender.com
+# Deploy extensions + config:  npm run deploy
+# Test on your dev store:       npm run dev   (uses the Render server; URLs are never changed)
 
-client_id = ""
+client_id = "ef89f77b5c2e8be41a89a1e86ab98ba5"
 name = "Checkout EXT"
-handle = "checkout-ext"
-application_url = "https://example.com"
+application_url = "https://checkout-ext-8g2w.onrender.com"
 embedded = true
 
 [build]
-automatically_update_urls_on_dev = true
+# Never let `shopify app dev` rewrite the live app's URLs.
+automatically_update_urls_on_dev = false
 include_config_on_deploy = true
 
 [webhooks]
@@ -38,9 +40,13 @@ api_version = "2026-07"
 # write_discounts – create Shopify discounts and the app's smart discount
 # write_files    – upload banner images to Shopify Files
 # unauthenticated_* – extensions read live price/stock/tags via the Storefront API
-scopes = "read_products,read_discounts,write_discounts,read_files,write_files,unauthenticated_read_product_listings,unauthenticated_read_product_tags"
+scopes = "read_discounts,read_files,read_products,unauthenticated_read_product_listings,unauthenticated_read_product_tags,write_discounts,write_files"
 optional_scopes = [ ]
 use_legacy_install_flow = false
 
 [auth]
-redirect_urls = [ "https://example.com/api/auth" ]
+redirect_urls = [
+  "https://checkout-ext-8g2w.onrender.com/auth/callback",
+  "https://checkout-ext-8g2w.onrender.com/auth/shopify/callback",
+  "https://checkout-ext-8g2w.onrender.com/api/auth/callback"
+]

@@ -86,7 +86,7 @@ For production, `render.yaml` creates the server and database on Render. See **L
 - `npm test`: unit tests
 - `npm run lint`
 - `npm run build`
-- `npm run deploy`: pushes the app config and extensions to Shopify
+- `npm run deploy`: pushes the app config and extensions to the live Checkout EXT app
 
 ## App Store checklist
 

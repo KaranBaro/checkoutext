@@ -1,57 +1,53 @@
 # Checkout EXT – launch checklist
 
-Steps marked 👤 need your logins. Everything else is already in the code.
+Checkout EXT uses the same setup as Dupli Products: one app ("Checkout EXT", Karan Baro organization), one config file (`shopify.app.toml`), and a server on Render.
 
-## 1. Add this update to your repo
-Copy the files from this update into the repo, run `npm install` (vite moved into dependencies), commit and push.
-- **Don't overwrite your `shopify.app.toml`.** If you've already linked it, it holds your dev app's `client_id`. It isn't included in this update.
+| Piece | Where |
+|---|---|
+| App | Dev Dashboard → Checkout EXT (Client ID `ef89f77b…`) |
+| Server and database | Render: https://checkout-ext-8g2w.onrender.com (health check `/healthz`) |
+| Website | Netlify: https://checkoutext.netlify.app, deployed from `website/` |
+| Code | github.com/KaranBaro/checkoutext |
 
-## 2. 👤 Create two apps (5 min)
-Shopify recommends separate development and production apps.
-- **Dev app:** you already have it if you ran `npm run dev`. It uses `shopify.app.toml`. Optionally rename it to "Checkout EXT Dev" in the Dev Dashboard.
-- **Production app:** run `npm run config:link`, choose **Create a new app**, and name it **Checkout EXT**. When it asks for a configuration file name, type `production`. This writes `shopify.app.production.toml` with your `client_id`. Then copy the `[webhooks]`, `[access_scopes]` and `[auth]` sections from the template in this update into that file, and commit it.
+## Done
+- [x] App created and linked
+- [x] Server and database live on Render
+- [x] Website live, with privacy, terms, support and help center
 
-## 3. 👤 Host the server on Render (10 min)
-1. On render.com, sign in with GitHub, then New + → **Blueprint** → choose your repo. `render.yaml` creates:
-   - the web service (Starter plan)
-   - a Postgres database (Basic-256MB)
-   - the connection between them (`DATABASE_URL`)
-2. When asked, fill in these values:
-   - `SHOPIFY_API_KEY`: the production app's Client ID (Dev Dashboard → app → Settings).
-   - `SHOPIFY_API_SECRET`: the production app's Client secret.
-   - `SHOPIFY_APP_URL`: your Render URL, e.g. `https://checkout-ext.onrender.com`.
-   - `SHOPIFY_APP_GID`: `gid://shopify/App/<number>`. The number is in the app's Dev Dashboard / Partner Dashboard URL.
-   - `PARTNER_ORG_ID` and `PARTNER_API_TOKEN`: see step 5.
-3. Wait for the deploy, then open `https://YOUR-URL/healthz`. It should say `ok`.
+## 1. Push the checkout blocks to Shopify
+```
+git pull
+npm install
+npm run deploy
+```
+Choose **Yes, release this new version**. This sends the 4 checkout blocks, the discount function, webhooks, permissions and the Render URL to Shopify. Run it again whenever extension code or `shopify.app.toml` changes.
 
-## 4. 👤 Push config and extensions to Shopify
-1. In `shopify.app.production.toml`, replace `checkout-ext.onrender.com` with your real Render URL in both places.
-2. Run:
-   ```
-   npx shopify app function schema --path extensions/checkout-ext-discount
-   npm run deploy -- --config production
-   ```
-   This releases the 4 checkout blocks, the discount function, webhooks and scopes.
+## 2. Test on your development store
+1. On Render, go to checkout-ext → Environment and add `DEV_PLAN = premium` (unlocks all features while billing isn't set up).
+2. On your computer, make sure `.env` has `DATABASE_URL` (Render's external URL plus `?sslmode=require`) and `DEV_PLAN=premium`.
+3. Run `npm run dev`, choose the dupli-products store (or a Plus dev store), then press **p**.
+   - The app pages load from the Render server, which is exactly what merchants will get. Your local copy only previews checkout block changes.
+   - `automatically_update_urls_on_dev = false`, so this never changes the live app's URL.
+4. Go through every test in `LISTING.md` → "Testing instructions".
 
-## 5. 👤 Billing (10 min)
-1. Dev Dashboard → Checkout EXT → **Pricing** → Shopify App Pricing. Add the 4 plans from `LISTING.md`, using exactly these handles: starter, growth, pro, premium.
-2. Set the welcome link to `/app/plans`.
-3. Partner Dashboard → Settings → **Partner API clients** → create a client with **View financials** access. The token goes in `PARTNER_API_TOKEN`. Your org ID is the number in the Partner Dashboard URL (`partners.shopify.com/<ORG_ID>/…`) and goes in `PARTNER_ORG_ID`. Redeploy on Render after saving them.
+Checkout-step blocks render only on Shopify Plus stores, so create a Plus dev store (Dev Dashboard → Stores → Create dev store → Plus) to test them. The Thank-you page works on any dev store.
 
-## 6. 👤 Test on a Shopify Plus dev store
-1. Dev Dashboard → Stores → **Create dev store** → choose the **Plus** plan, with test data.
-2. Install the production app with Distribution → Public, then the install link.
-3. Go through every step in "Testing instructions" in `LISTING.md`. Fix anything that breaks before submitting, because a rejection comes with a waiting period before you can resubmit.
-4. Leave the EXT blocks placed in that store's checkout editor, so reviewers see them straight away.
-5. Record the screencast with the script in `LISTING.md` and upload it to YouTube as unlisted.
-6. Optionally, run Shopify's AI self-review in your editor: `/shopify-app-store-review`.
+## 3. Billing (Shopify App Pricing)
+1. Dev Dashboard → Checkout EXT → **Pricing**. Add 4 monthly plans with handles `starter`, `growth`, `pro` and `premium` ($10/$15/$20/$25). Set the welcome link to `/app/plans`.
+2. Partner Dashboard → Settings → Partner API clients → create a client with **View financials** access.
+3. On Render, add:
+   - `PARTNER_API_TOKEN`: the token
+   - `PARTNER_ORG_ID`: the number in `partners.shopify.com/<ORG_ID>/…`
+   - `SHOPIFY_APP_GID`: `gid://shopify/App/<app id>`
+4. Remove `DEV_PLAN` from Render once billing works.
 
-## 7. 👤 Listing and submission
-1. Dev Dashboard → Checkout EXT → Distribution → **Public**.
-2. Fill in the listing from `LISTING.md` and upload the brand kit images.
-3. Fill in the app icon, emergency developer contact and support email.
-4. Open the App Store review page, complete the automated checks, then **Submit**.
-5. After approval, paste the App Store link into `installUrl` in the website's `assets/js/site-config.js` and redeploy Netlify.
+## 4. Distribution and listing
+1. Finish **identity verification** (the banner on the Distribution page).
+2. Distribution → **Public** → Confirm. Never choose Custom, because it can't be undone.
+3. Fill in the listing from `LISTING.md` and upload the brand kit images.
+4. Add your demo screencast (unlisted YouTube) and the test store details to the review notes.
+5. Check that each of your existing public apps (Dupli Products) has **10+ installs on full-priced stores**. Shopify requires this before you can list another app.
+6. Submit.
 
-## Monthly cost to run
-Render Starter web service plus Basic-256MB Postgres: roughly $13/month at Render's current prices. Check render.com/pricing.
+## Monthly cost
+Render Starter web service plus Basic-256MB Postgres: about $13/month.
