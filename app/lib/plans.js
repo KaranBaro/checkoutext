@@ -2,10 +2,8 @@
 // The same handles must be used for the plans you create in the
 // Partner Dashboard (Shopify App Pricing). Each plan includes the one below it.
 //
-// To let Starter merchants pick the Thank-you page instead of checkout
-// (recommended – checkout-step blocks need Shopify Plus), change
-// starter.upsell.placements to ["checkout", "thankyou"] and set
-// starter.upsell.onePageOnly = true.
+// onePageOnly: each offer shows on checkout OR the Thank-you page, not both.
+// Checkout-step blocks need Shopify Plus, so other stores use the Thank-you page.
 
 export const PLAN_ORDER = ["starter", "growth", "pro", "premium"];
 
@@ -13,13 +11,13 @@ export const PLANS = {
   starter: {
     handle: "starter",
     name: "Starter",
-    price: 10,
-    tagline: "Hand-picked upsells at checkout",
+    price: 7,
+    tagline: "Hand-picked upsells on checkout or Thank-you",
     upsell: {
       sources: ["products"],
       maxProducts: 2,
-      placements: ["checkout"],
-      onePageOnly: false,
+      placements: ["checkout", "thankyou"],
+      onePageOnly: true,
       conditions: false,
     },
     discounts: false,
@@ -28,7 +26,7 @@ export const PLANS = {
   growth: {
     handle: "growth",
     name: "Growth",
-    price: 15,
+    price: 11,
     tagline: "Smarter upsells on checkout and Thank-you",
     upsell: {
       sources: ["products", "collections", "tags"],
@@ -43,7 +41,7 @@ export const PLANS = {
   pro: {
     handle: "pro",
     name: "Pro",
-    price: 20,
+    price: 16,
     tagline: "Everything in Growth plus discounts",
     upsell: {
       sources: ["products", "collections", "tags"],
@@ -58,7 +56,7 @@ export const PLANS = {
   premium: {
     handle: "premium",
     name: "Premium",
-    price: 25,
+    price: 20,
     tagline: "Everything, including messages and banners",
     upsell: {
       sources: ["products", "collections", "tags"],
@@ -86,8 +84,8 @@ export const FEATURE_LIST = [
   { label: "Upsells with grid, slider and horizontal scroll layouts", minPlan: "starter" },
   { label: "Recommend hand-picked products", minPlan: "starter" },
   { label: "Upsell products shown per offer", values: { starter: "2", growth: "8", pro: "8", premium: "8" } },
-  { label: "Upsells on the checkout page (Shopify Plus stores)", minPlan: "starter" },
-  { label: "Upsells on the Thank-you page", minPlan: "growth" },
+  { label: "Upsells on checkout (Shopify Plus stores) or the Thank-you page", minPlan: "starter" },
+  { label: "Show the same offer on both pages", minPlan: "growth" },
   { label: "Recommend from collections and tags", minPlan: "growth" },
   { label: "Show offers only for certain products, collections, tags or cart totals", minPlan: "growth" },
   { label: "Create Shopify discounts and show them at checkout", minPlan: "pro" },

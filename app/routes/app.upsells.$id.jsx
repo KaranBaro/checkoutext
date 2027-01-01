@@ -31,9 +31,11 @@ const EMPTY = {
 };
 
 export const loader = async ({ request, params }) => {
-  const { shop, plan } = await adminContext(request);
+  const { shop, plan, planInfo } = await adminContext(request);
   if (params.id === "new") {
-    return { upsell: { ...EMPTY, maxProducts: Math.min(4, plan.upsell.maxProducts) }, isNew: true };
+    // Checkout-step blocks only show on Shopify Plus.
+    const placement = planInfo.isPlus ? "checkout" : "thankyou";
+    return { upsell: { ...EMPTY, placement, maxProducts: Math.min(4, plan.upsell.maxProducts) }, isNew: true };
   }
   const row = await prisma.upsell.findFirst({ where: { id: params.id, shop } });
   if (!row) throw redirect("/app/upsells");

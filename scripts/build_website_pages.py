@@ -146,8 +146,8 @@ docs_body = hero("Help center", "Help center", "Everything you need to set up Ch
 <p>When you first open the app, you'll see <b>Plans</b>. Pick the plan that fits and approve it on Shopify's page. Every plan starts with a free trial, and Shopify handles all billing.</p>
 <table>
 <tr><th>Plan</th><th>Includes</th></tr>
-<tr><td><b>Starter</b></td><td>Upsells from selected products, up to 2 per offer, on checkout</td></tr>
-<tr><td><b>Growth</b></td><td>Starter, plus collections and tags, up to 8 products per offer, Thank-you page upsells and display conditions</td></tr>
+<tr><td><b>Starter</b></td><td>Upsells from selected products, up to 2 per offer, on checkout or the Thank-you page</td></tr>
+<tr><td><b>Growth</b></td><td>Starter, plus collections and tags, up to 8 products per offer, the same offer on both pages and display conditions</td></tr>
 <tr><td><b>Pro</b></td><td>Growth, plus discounts, spend-more tiers, extra savings on upsell items and next-order codes</td></tr>
 <tr><td><b>Premium</b></td><td>Pro, plus custom messages and image banners</td></tr>
 </table>

@@ -44,9 +44,7 @@ export default function Home() {
         <s-banner tone="warning" heading="Checkout blocks need Shopify Plus">
           <s-paragraph>
             Shopify only shows app blocks on the checkout steps for Shopify Plus stores.{" "}
-            {plan.upsell.placements.includes("thankyou")
-              ? "Your blocks on the Thank-you page work on your store."
-              : `The ${plan.name} plan only includes checkout upsells, so they won't show on your store. Thank-you page upsells start on the Growth plan.`}
+            Set your offers to the Thank-you page, where blocks work on your store.
           </s-paragraph>
         </s-banner>
       )}

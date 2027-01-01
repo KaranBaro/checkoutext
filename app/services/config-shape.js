@@ -15,7 +15,7 @@ const toPages = (placement) =>
 export function shapeConfig(plan, { shopRow, upsells, offers, messages, banners }) {
   const publishedUpsells = upsells
     .map((u) => {
-      const pages = allowedPlacements(plan, u.placement);
+      const pages = allowedPlacements(plan, u.placement, shopRow?.isPlus);
       if (!pages.length || !plan.upsell.sources.includes(u.sourceType)) return null;
       const sourceItems = parseJson(u.sourceItems, []);
       const triggerItems = parseJson(u.triggerItems, []);

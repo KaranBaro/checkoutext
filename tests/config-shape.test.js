@@ -67,3 +67,10 @@ test("Growth keeps thank-you upsells but not discounts or content", () => {
   assert.deepEqual(c.offers, []);
   assert.deepEqual(c.messages, []);
 });
+
+test("Starter keeps one page of a both-pages offer: checkout on Plus, Thank-you otherwise", () => {
+  const own = upsell({ sourceType: "products" });
+  const pages = (isPlus) => shapeConfig(PLANS.starter, rows({ shopRow: { isPlus }, upsells: [own] })).upsells[0].pages;
+  assert.deepEqual(pages(true), ["checkout"]);
+  assert.deepEqual(pages(false), ["thankyou"]);
+});

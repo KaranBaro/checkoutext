@@ -16,17 +16,17 @@ Each plan includes everything below it.
 
 | Handle | Price | Unlocks |
 |---|---|---|
-| `starter` | $10/mo | Upsells from hand-picked products, 2 per offer, checkout only, all layouts |
-| `growth` | $15/mo | Collections and tags, up to 8 per offer, Thank-you page, display conditions |
-| `pro` | $20/mo | Discounts: Shopify discounts, upsell discounts, tiers, next-order codes |
-| `premium` | $25/mo | Custom messages and image banners |
+| `starter` | $7/mo | Upsells from hand-picked products, 2 per offer, on checkout or the Thank-you page, all layouts |
+| `growth` | $11/mo | Collections and tags, up to 8 per offer, the same offer on both pages, display conditions |
+| `pro` | $16/mo | Discounts: Shopify discounts, upsell discounts, tiers, next-order codes |
+| `premium` | $20/mo | Custom messages and image banners |
 
 Plans are defined in `app/lib/plans.js`. Plan checks run in two places:
 
 - **On every save** (`app/services/entitlements.server.js`).
 - **On every publish** (`app/services/config-shape.js`). A downgrade therefore removes paid features from checkout automatically.
 
-> **Shopify Plus note:** blocks on the checkout steps (information, shipping, payment) only render on Shopify Plus stores. Thank-you page blocks work on every plan except Shopify Starter. The Starter plan is "checkout only" as specified. To offer non-Plus stores something on that plan, set `starter.upsell.placements = ["checkout", "thankyou"]` and `onePageOnly = true`.
+> **Shopify Plus note:** blocks on the checkout steps (information, shipping, payment) only render on Shopify Plus stores. Thank-you page blocks work on every plan except Shopify Starter. The app's Starter plan shows each offer on one page, so non-Plus stores pick the Thank-you page.
 
 ## How it works
 
@@ -69,7 +69,7 @@ Checkout never calls your app server, so checkout keeps working even if your ser
 
 Billing uses **Shopify App Pricing**, which Shopify now expects for new public apps. Shopify hosts plan selection and charging, so the app never creates charges itself.
 
-1. In the Partner Dashboard, go to **App → Distribution / Pricing**. Create 4 monthly plans with handles `starter`, `growth`, `pro` and `premium`, priced $10, $15, $20 and $25, each with a 7-day free trial.
+1. In the Partner Dashboard, go to **App → Distribution / Pricing**. Create 4 monthly plans with handles `starter`, `growth`, `pro` and `premium`, priced $7, $11, $16 and $20, each with a 7-day free trial.
 2. Set the welcome link to `/app/plans`. Shopify adds `plan_handle`, and the app then re-checks the plan.
 3. Create a Partner API client with the "Manage apps" permission. Put its token in `PARTNER_API_TOKEN`, your organization ID in `PARTNER_ORG_ID`, and the app's GID in `SHOPIFY_APP_GID`.
 
