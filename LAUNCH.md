@@ -33,8 +33,8 @@ Choose **Yes, release this new version**. This sends the 4 checkout blocks, the 
 Checkout-step blocks render only on Shopify Plus stores, so create a Plus dev store (Dev Dashboard → Stores → Create dev store → Plus) to test them. The Thank-you page works on any dev store.
 
 ## 3. Billing (Shopify App Pricing)
-1. Dev Dashboard → Checkout EXT → **Pricing**. Add 4 monthly plans with handles `starter`, `growth`, `pro` and `premium` ($10/$15/$20/$25). Set the welcome link to `/app/plans`.
-2. Partner Dashboard → Settings → Partner API clients → create a client with **View financials** access.
+1. Dev Dashboard → Checkout EXT → **Pricing**. Add 4 monthly plans with handles `starter`, `growth`, `pro` and `premium` ($7/$11/$16/$20). Set the welcome link to `/app/plans`.
+2. Partner Dashboard → Settings → Partner API clients → create a client with the **Manage apps** permission.
 3. On Render, add:
    - `PARTNER_API_TOKEN`: the token
    - `PARTNER_ORG_ID`: the number in `partners.shopify.com/<ORG_ID>/…`

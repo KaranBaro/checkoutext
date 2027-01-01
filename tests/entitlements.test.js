@@ -13,10 +13,11 @@ const base = {
   thankYouCode: null,
 };
 
-test("Starter: hand-picked products, 2 max, checkout only", () => {
+test("Starter: hand-picked products, 2 max, one page per offer", () => {
   assert.doesNotThrow(() => assertUpsellAllowed(PLANS.starter, base));
   assert.throws(() => assertUpsellAllowed(PLANS.starter, { ...base, maxProducts: 3 }), PlanError);
-  assert.throws(() => assertUpsellAllowed(PLANS.starter, { ...base, placement: "thankyou" }), PlanError);
+  assert.doesNotThrow(() => assertUpsellAllowed(PLANS.starter, { ...base, placement: "thankyou" }));
+  assert.throws(() => assertUpsellAllowed(PLANS.starter, { ...base, placement: "both" }), PlanError);
   assert.throws(() => assertUpsellAllowed(PLANS.starter, { ...base, sourceType: "collections" }), PlanError);
   assert.throws(() => assertUpsellAllowed(PLANS.starter, { ...base, triggerType: "tags" }), PlanError);
 });
@@ -29,16 +30,15 @@ test("Growth unlocks thank-you, collections, tags and conditions but not discoun
 });
 
 test("upgrade hint names the cheapest plan", () => {
-  try {
-    assertUpsellAllowed(PLANS.starter, { ...base, placement: "thankyou" });
-  } catch (e) {
-    assert.equal(e.upgradeTo, "Growth");
-  }
+  assert.throws(
+    () => assertUpsellAllowed(PLANS.starter, { ...base, placement: "both" }),
+    (e) => e.upgradeTo === "Growth",
+  );
 });
 
 test("plan ladder", () => {
   assert.equal(planIncludes("premium", "pro"), true);
   assert.equal(planIncludes("growth", "pro"), false);
   assert.equal(planIncludes("none", "starter"), false);
-  assert.deepEqual(Object.values(PLANS).map((p) => p.price), [10, 15, 20, 25]);
+  assert.deepEqual(Object.values(PLANS).map((p) => p.price), [7, 11, 16, 20]);
 });

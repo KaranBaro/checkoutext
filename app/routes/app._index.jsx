@@ -43,8 +43,8 @@ export default function Home() {
       {!isPlus && !isDevStore && (
         <s-banner tone="warning" heading="Checkout blocks need Shopify Plus">
           <s-paragraph>
-            Shopify only shows app blocks on the checkout steps for Shopify Plus stores. Your blocks on the
-            Thank-you and Order status pages work on your plan.
+            Shopify only shows app blocks on the checkout steps for Shopify Plus stores.{" "}
+            Set your offers to the Thank-you page, where blocks work on your store.
           </s-paragraph>
         </s-banner>
       )}

@@ -44,16 +44,16 @@ checkout upsell · thank you page · cross sell · checkout discount · post pur
 ## Pricing (Dev Dashboard → Pricing, Shopify App Pricing)
 | Handle | Name | Price | Trial |
 |---|---|---|---|
-| starter | Starter | $10 / 30 days | 7 days |
-| growth | Growth | $15 / 30 days | 7 days |
-| pro | Pro | $20 / 30 days | 7 days |
-| premium | Premium | $25 / 30 days | 7 days |
+| starter | Starter | $7 / 30 days | 7 days |
+| growth | Growth | $11 / 30 days | 7 days |
+| pro | Pro | $16 / 30 days | 7 days |
+| premium | Premium | $20 / 30 days | 7 days |
 
 Shopify recommends a 14-day trial for paid plans. You can change the trial length in the plan settings without touching any code.
 
 Plan feature bullets (from the website):
-- **Starter:** Upsells from selected products · Up to 2 products per offer · Grid, slider and scroll layouts · Checkout page placement
-- **Growth:** Everything in Starter · Collections and tags · Up to 8 products per offer · Thank-you page upsells · Display conditions
+- **Starter:** Upsells from selected products · Up to 2 products per offer · Grid, slider and scroll layouts · Checkout or Thank-you page
+- **Growth:** Everything in Starter · Collections and tags · Up to 8 products per offer · Same offer on both pages · Display conditions
 - **Pro:** Everything in Growth · Create Shopify discounts · One-tap Apply · Spend-more-save-more tiers · Extra % off upsell items · Next-order codes
 - **Premium:** Everything in Pro · Custom messages · Image banners with links · Start and end dates
 
@@ -62,9 +62,9 @@ Additional charges note: "Checkout-step blocks require Shopify Plus. Thank-you p
 Welcome link: `/app/plans`
 
 ## Links
-- **Privacy policy:** https://YOUR-SITE.netlify.app/privacy/
-- **Terms of service:** https://YOUR-SITE.netlify.app/terms/
-- **Support / FAQ:** https://YOUR-SITE.netlify.app/support/
+- **Privacy policy:** https://checkoutext.netlify.app/privacy/
+- **Terms of service:** https://checkoutext.netlify.app/terms/
+- **Support / FAQ:** https://checkoutext.netlify.app/support/
 - **Support email:** karanbaro.kb@gmail.com
 - **Demo store:** your Plus dev store's checkout or Thank-you page (see the testing instructions below)
 
@@ -89,7 +89,7 @@ The test store below is a Shopify Plus development store.
 7. Complete a test order with the Bogus gateway (card number 1). The Thank-you
    page shows Thank-you upsells ("Buy now" opens a new checkout) and banners
    set to Thank-you or Both.
-8. Plans > switch to Starter: collection/tag sources, Thank-you placement,
+8. Plans > switch to Starter: collection/tag sources, showing on both pages,
    discounts, messages and banners lock, and checkout updates to match.
 
 No third-party accounts or credentials are needed.

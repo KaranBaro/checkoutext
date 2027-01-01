@@ -50,18 +50,17 @@ export async function buildCheckoutConfig(shopDomain, plan) {
   return shapeConfig(plan, { shopRow, upsells, offers, messages, banners });
 }
 
-async function shopGidFor(admin, shopDomain) {
-  const row = await prisma.shop.findUnique({ where: { shop: shopDomain } });
-  if (row?.shopGid) return row.shopGid;
+async function shopIdentity(admin) {
   const data = await gql(admin, `#graphql
-    query CheckoutExtShopId { shop { id } }`);
-  return data.shop.id;
+    query CheckoutExtShopIdentity { shop { id currencyCode } }`);
+  return data.shop;
 }
 
 /** Re-publishes everything. Call after any save, delete or plan change. */
 export async function publish(admin, shopDomain, plan) {
-  const config = await buildCheckoutConfig(shopDomain, plan);
-  const ownerId = await shopGidFor(admin, shopDomain);
+  const { id: ownerId, currencyCode } = await shopIdentity(admin);
+  // Minimums are typed in the store's currency; checkout blocks need to know it.
+  const config = { ...(await buildCheckoutConfig(shopDomain, plan)), currency: currencyCode };
 
   const data = await gql(admin, SET_METAFIELDS, {
     metafields: [

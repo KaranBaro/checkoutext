@@ -9,7 +9,7 @@
  *
  * Env:
  *   PARTNER_ORG_ID       Partner organization ID (number in the Partner Dashboard URL)
- *   PARTNER_API_TOKEN    Partner API client token with "View financials" access
+ *   PARTNER_API_TOKEN    Partner API client token with the "Manage apps" permission
  *   SHOPIFY_APP_GID      gid://shopify/App/<id> of this app
  *   APP_HANDLE           app handle used in the plan selection URL (default "checkout-ext")
  *   DEV_PLAN             optional: force a plan handle while developing
@@ -18,7 +18,8 @@ import prisma from "../db.server";
 import { gql, adminUrl } from "./admin.server";
 import { PLANS, getPlan } from "../lib/plans";
 
-const PLAN_CACHE_MINUTES = 60;
+// Only confirmed, active plans are cached (Shopify suggests about 5 minutes).
+const PLAN_CACHE_MINUTES = 5;
 const PARTNER_API_VERSION = "2026-07";
 
 const SHOP_INFO = `#graphql
@@ -102,6 +103,7 @@ export async function getShopPlan(admin, shopDomain, { force = false } = {}) {
 
   const fresh =
     row?.planCheckedAt &&
+    row.planHandle !== "none" &&
     Date.now() - row.planCheckedAt.getTime() < PLAN_CACHE_MINUTES * 60_000;
 
   // A DEV_PLAN override takes effect immediately, not after the cache expires.
@@ -117,6 +119,7 @@ export async function getShopPlan(admin, shopDomain, { force = false } = {}) {
 
   let planHandle = row?.planHandle || "none";
   let trialEndsAt = row?.trialEndsAt || null;
+  let confirmed = true;
 
   if (devPlan) {
     planHandle = devPlan;
@@ -127,15 +130,17 @@ export async function getShopPlan(admin, shopDomain, { force = false } = {}) {
       trialEndsAt = subscription?.trialEndsAt ? new Date(subscription.trialEndsAt) : null;
     } catch (error) {
       // Keep the last known plan so a Partner API hiccup never locks a
-      // paying merchant out. Only brand-new shops fall back to "none".
+      // paying merchant out, and don't cache it, so the next page load retries.
+      confirmed = false;
       console.error("[billing] activeSubscription failed:", error.message);
     }
   }
 
+  const planCheckedAt = confirmed ? new Date() : null;
   row = await prisma.shop.upsert({
     where: { shop: shopDomain },
-    create: { shop: shopDomain, shopGid, planHandle, trialEndsAt, isPlus, isDevStore, planCheckedAt: new Date() },
-    update: { shopGid, planHandle, trialEndsAt, isPlus, isDevStore, planCheckedAt: new Date() },
+    create: { shop: shopDomain, shopGid, planHandle, trialEndsAt, isPlus, isDevStore, planCheckedAt },
+    update: { shopGid, planHandle, trialEndsAt, isPlus, isDevStore, planCheckedAt },
   });
 
   return describe(row);

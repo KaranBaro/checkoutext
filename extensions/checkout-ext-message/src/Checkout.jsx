@@ -12,7 +12,7 @@ function MessageBlock() {
   const config = readConfig();
   const page = currentPage();
   const messages = config.messages.filter(
-    (m) => m.pages.includes(page) && isScheduledNow(m) && meetsMinimum(m),
+    (m) => m.pages.includes(page) && isScheduledNow(m) && meetsMinimum(m, config),
   );
 
   if (!messages.length) return null;

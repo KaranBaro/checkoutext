@@ -13,10 +13,12 @@ export class PlanError extends Error {
   }
 }
 
-export function allowedPlacements(plan, requested) {
+/** isPlus decides which page is kept when a one-page plan has an offer set to both. */
+export function allowedPlacements(plan, requested, isPlus = true) {
   const allowed = plan.upsell.placements;
-  const pages = requested === "both" ? ["checkout", "thankyou"] : [requested];
-  return pages.filter((p) => allowed.includes(p));
+  const pages = (requested === "both" ? ["checkout", "thankyou"] : [requested]).filter((p) => allowed.includes(p));
+  if (plan.upsell.onePageOnly && pages.length > 1) return [isPlus ? "checkout" : "thankyou"];
+  return pages;
 }
 
 /** Throws PlanError when an upsell uses something the plan doesn't include. */
@@ -44,7 +46,7 @@ export function assertUpsellAllowed(plan, upsell) {
   }
   if (plan.upsell.onePageOnly && pages.length > 1) {
     throw new PlanError(
-      "Your plan shows upsells on one page. Pick checkout or Thank-you.",
+      "Your plan shows each upsell on one page. Pick checkout or Thank-you.",
       cheapestPlanWhere((p) => !p.upsell.onePageOnly),
     );
   }
