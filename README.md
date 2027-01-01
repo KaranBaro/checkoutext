@@ -71,9 +71,9 @@ Billing uses **Shopify App Pricing**, which Shopify now expects for new public a
 
 1. In the Partner Dashboard, go to **App → Distribution / Pricing**. Create 4 monthly plans with handles `starter`, `growth`, `pro` and `premium`, priced $10, $15, $20 and $25, each with a 7-day free trial.
 2. Set the welcome link to `/app/plans`. Shopify adds `plan_handle`, and the app then re-checks the plan.
-3. Create a Partner API client with "View financials" access. Put its token in `PARTNER_API_TOKEN`, your organization ID in `PARTNER_ORG_ID`, and the app's GID in `SHOPIFY_APP_GID`.
+3. Create a Partner API client with the "Manage apps" permission. Put its token in `PARTNER_API_TOKEN`, your organization ID in `PARTNER_ORG_ID`, and the app's GID in `SHOPIFY_APP_GID`.
 
-As Shopify recommends, the app reads the plan from the Partner API `activeSubscription` query, not from `billing.check()`. It caches the plan for an hour and re-checks it on the `app_subscriptions/update` webhook. If the Partner API fails, the last known plan is kept so paying merchants are never locked out.
+As Shopify recommends, the app reads the plan from the Partner API `activeSubscription` query, not from `billing.check()`. It caches a confirmed plan for 5 minutes and re-checks it on the `app_subscriptions/update` webhook. If the Partner API fails, the last known plan is kept so paying merchants are never locked out.
 
 ### Database and hosting
 

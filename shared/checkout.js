@@ -58,8 +58,17 @@ export function isScheduledNow(item, now = new Date()) {
   return true;
 }
 
-export function meetsMinimum(item, cartSubtotal = subtotal()) {
-  return !item.minSubtotal || cartSubtotal >= Number(item.minSubtotal);
+/**
+ * Minimums are set in the store's currency. Checkout gives no exchange rate,
+ * so amounts can only be compared when the shopper pays in that currency.
+ */
+export function canCompareMinimums(config) {
+  return !config?.currency || config.currency === currencyCode();
+}
+
+export function meetsMinimum(item, config, cartSubtotal = subtotal()) {
+  if (!item.minSubtotal) return true;
+  return canCompareMinimums(config) && cartSubtotal >= Number(item.minSubtotal);
 }
 
 export function numericId(gid) {

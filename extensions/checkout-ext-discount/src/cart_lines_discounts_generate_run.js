@@ -45,7 +45,9 @@ export function cartLinesDiscountsGenerateRun(input) {
   }
 
   if (classes.includes("ORDER") && Array.isArray(config.tiers) && config.tiers.length) {
-    const subtotal = Number(input?.cart?.cost?.subtotalAmount?.amount ?? 0);
+    // The cart is in the shopper's currency; tiers are in the store's currency.
+    const rate = Number(input?.presentmentCurrencyRate) || 1;
+    const subtotal = Number(input?.cart?.cost?.subtotalAmount?.amount ?? 0) / rate;
     const reached = config.tiers
       .filter((t) => Number(t.percent) > 0 && subtotal >= Number(t.minSubtotal))
       .sort((a, b) => Number(b.percent) - Number(a.percent))[0];

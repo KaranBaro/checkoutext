@@ -1,7 +1,7 @@
 /* global globalThis */
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import { currentPage, isScheduledNow, meetsMinimum, readConfig, absoluteUrl } from "../shared/checkout.js";
+import { canCompareMinimums, currentPage, isScheduledNow, meetsMinimum, readConfig, absoluteUrl } from "../shared/checkout.js";
 
 beforeEach(() => {
   globalThis.shopify = {
@@ -45,4 +45,13 @@ test("schedule and minimum checks", () => {
 test("relative links become storefront links", () => {
   assert.equal(absoluteUrl("/collections/sale"), "https://baro.example/collections/sale");
   assert.equal(absoluteUrl("https://x.com"), "https://x.com");
+});
+
+test("minimums are only compared in the store's currency", () => {
+  const offer = { minSubtotal: 100 };
+  assert.equal(canCompareMinimums({ currency: "INR" }), true);
+  assert.equal(meetsMinimum(offer, { currency: "INR" }), true);
+  assert.equal(canCompareMinimums({ currency: "USD" }), false);
+  assert.equal(meetsMinimum(offer, { currency: "USD" }), false);
+  assert.equal(meetsMinimum({}, { currency: "USD" }), true);
 });

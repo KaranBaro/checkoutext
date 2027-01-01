@@ -13,6 +13,7 @@ query CartInput {
       }
     }
   }
+  presentmentCurrencyRate
   discount {
     discountClasses
     metafield(namespace: "$app", key: "function-configuration") {

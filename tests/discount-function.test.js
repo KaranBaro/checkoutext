@@ -59,3 +59,13 @@ test("empty config does nothing", () => {
   const { operations } = run(input({ discount: { metafield: null } }));
   assert.deepEqual(operations, []);
 });
+
+test("tiers convert the cart to the store's currency first", () => {
+  const order = (amount) =>
+    run({
+      ...input({ cart: { cost: { subtotalAmount: { amount } } } }),
+      presentmentCurrencyRate: "150.0",
+    }).operations.find((o) => o.orderDiscountsAdd);
+  assert.equal(order("1500.00"), undefined); // 10 in store currency
+  assert.equal(order("150000.00").orderDiscountsAdd.candidates[0].value.percentage.value, 5); // 1000
+});

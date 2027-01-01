@@ -62,9 +62,9 @@ Additional charges note: "Checkout-step blocks require Shopify Plus. Thank-you p
 Welcome link: `/app/plans`
 
 ## Links
-- **Privacy policy:** https://YOUR-SITE.netlify.app/privacy/
-- **Terms of service:** https://YOUR-SITE.netlify.app/terms/
-- **Support / FAQ:** https://YOUR-SITE.netlify.app/support/
+- **Privacy policy:** https://checkoutext.netlify.app/privacy/
+- **Terms of service:** https://checkoutext.netlify.app/terms/
+- **Support / FAQ:** https://checkoutext.netlify.app/support/
 - **Support email:** karanbaro.kb@gmail.com
 - **Demo store:** your Plus dev store's checkout or Thank-you page (see the testing instructions below)
 

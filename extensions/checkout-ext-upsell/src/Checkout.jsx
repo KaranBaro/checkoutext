@@ -5,6 +5,7 @@ import { useEffect, useState } from "preact/hooks";
 import {
   UPSELL_ATTRIBUTE,
   currentPage,
+  meetsMinimum,
   money,
   numericId,
   readConfig,
@@ -24,6 +25,7 @@ const PRODUCT_FIELDS = `
   variants(first: 20) {
     nodes {
       id
+      title
       availableForSale
       price { amount currencyCode }
       compareAtPrice { amount currencyCode }
@@ -119,8 +121,8 @@ async function loadCartProductInfo(productIds) {
   return info;
 }
 
-function triggerMatches(trigger, cartProductIds, cartInfo, cartSubtotal) {
-  if (trigger.minSubtotal && cartSubtotal < Number(trigger.minSubtotal)) return false;
+function triggerMatches(trigger, config, cartProductIds, cartInfo, cartSubtotal) {
+  if (!meetsMinimum(trigger, config, cartSubtotal)) return false;
   switch (trigger.type) {
     case "products":
       return cartProductIds.some((id) => trigger.ids.includes(id));
@@ -163,7 +165,7 @@ function UpsellBlock() {
     (async () => {
       try {
         const cartInfo = needsCartInfo ? await loadCartProductInfo(cartProductIds) : {};
-        const matched = candidates.filter((u) => triggerMatches(u.trigger, cartProductIds, cartInfo, cartSubtotal));
+        const matched = candidates.filter((u) => triggerMatches(u.trigger, config, cartProductIds, cartInfo, cartSubtotal));
         const offers = await Promise.all(
           matched.map(async (u) => ({ upsell: u, products: await loadProducts(u, Math.min(u.maxProducts, config.maxProducts || u.maxProducts)) })),
         );
@@ -305,6 +307,9 @@ function ProductCard({ upsell, product, variant, line, page, canAdd, onError, co
     variant.compareAtPrice && Number(variant.compareAtPrice.amount) > Number(variant.price.amount)
       ? money(variant.compareAtPrice.amount, variant.compareAtPrice.currencyCode)
       : null;
+  // Say which size or color gets added. Single-variant products use "Default Title".
+  const variantTitle = variant.title && variant.title !== "Default Title" ? variant.title : null;
+  const fullTitle = variantTitle ? `${product.title}, ${variantTitle}` : product.title;
   const extraOff = page === "checkout" && upsell.discountPercent ? upsell.discountPercent : null;
 
   const add = async () => {
@@ -338,13 +343,13 @@ function ProductCard({ upsell, product, variant, line, page, canAdd, onError, co
     );
   } else if (line) {
     action = (
-      <s-button variant="secondary" onClick={remove} loading={busy} inlineSize={compact ? "auto" : "fill"} accessibilityLabel={`Remove ${product.title}`}>
+      <s-button variant="secondary" onClick={remove} loading={busy} inlineSize={compact ? "auto" : "fill"} accessibilityLabel={`Remove ${fullTitle}`}>
         Added ✓ Remove
       </s-button>
     );
   } else if (canAdd) {
     action = (
-      <s-button variant="primary" onClick={add} loading={busy} inlineSize={compact ? "auto" : "fill"} accessibilityLabel={`Add ${product.title}`}>
+      <s-button variant="primary" onClick={add} loading={busy} inlineSize={compact ? "auto" : "fill"} accessibilityLabel={`Add ${fullTitle}`}>
         {upsell.buttonLabel || "Add"}
       </s-button>
     );
@@ -353,6 +358,7 @@ function ProductCard({ upsell, product, variant, line, page, canAdd, onError, co
   const info = (
     <s-stack gap="small-300">
       <s-text type="strong">{product.title}</s-text>
+      {variantTitle && <s-text color="subdued">{variantTitle}</s-text>}
       <s-stack direction="inline" gap="small-200" alignItems="center">
         <s-text>{price}</s-text>
         {compareAt && <s-text type="redundant" color="subdued">{compareAt}</s-text>}

@@ -2,7 +2,7 @@
 import "@shopify/ui-extensions/preact";
 import { render } from "preact";
 import { useState } from "preact/hooks";
-import { currentPage, money, readConfig, storefrontBase, subtotal } from "../../../shared/checkout.js";
+import { canCompareMinimums, currentPage, money, readConfig, storefrontBase, subtotal } from "../../../shared/checkout.js";
 
 export default async () => {
   render(<OffersBlock />, document.body);
@@ -13,7 +13,9 @@ function OffersBlock() {
   const page = currentPage();
   const cartSubtotal = subtotal();
   const offers = config.offers.filter((o) => o.pages.includes(page));
-  const tiers = page === "checkout" ? config.tiers || [] : [];
+  // Shopify still applies tiers and codes in other currencies; only the "spend X more" hints are hidden.
+  const comparable = canCompareMinimums(config);
+  const tiers = page === "checkout" && comparable ? config.tiers || [] : [];
 
   if (!offers.length && !tiers.length) return null;
 
@@ -22,7 +24,7 @@ function OffersBlock() {
       {tiers.length > 0 && <TierProgress tiers={tiers} label={config.tierMessage} cartSubtotal={cartSubtotal} />}
       {offers.map((offer) =>
         page === "checkout" ? (
-          <CheckoutOffer key={offer.id} offer={offer} cartSubtotal={cartSubtotal} />
+          <CheckoutOffer key={offer.id} offer={offer} cartSubtotal={cartSubtotal} comparable={comparable} />
         ) : (
           <NextOrderOffer key={offer.id} offer={offer} />
         ),
@@ -52,14 +54,14 @@ function TierProgress({ tiers, label, cartSubtotal }) {
   );
 }
 
-function CheckoutOffer({ offer, cartSubtotal }) {
+function CheckoutOffer({ offer, cartSubtotal, comparable }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const applied = (shopify.discountCodes?.value || []).some(
     (d) => d.code?.toUpperCase() === String(offer.code || "").toUpperCase(),
   );
   const canUpdate = shopify.instructions?.value?.discounts?.canUpdateDiscountCodes !== false;
-  const shortBy = offer.minSubtotal ? Number(offer.minSubtotal) - cartSubtotal : 0;
+  const shortBy = comparable && offer.minSubtotal ? Number(offer.minSubtotal) - cartSubtotal : 0;
 
   const toggle = async () => {
     setBusy(true);
